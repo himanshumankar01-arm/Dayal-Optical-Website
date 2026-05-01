@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dayal Opticals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ── RESET ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── NAVBAR ── */
+        .top-bar {
+            background-color: rgb(247, 244, 238);
+            animation: slideDown 0.6s ease both;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-brand-logo {
+            max-width: 150px;
+            animation: logoFade 0.8s ease 0.3s both;
+        }
+
+        @keyframes logoFade {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ── HERO CAROUSEL ── */
+        #heroCarousel .carousel-item img {
+            object-fit: cover;
+            max-height: 600px;
+            width: 100%;
+            transition: transform 6s ease;
+        }
+
+        #heroCarousel .carousel-item.active img {
+            transform: scale(1.05);
+        }
+
+        /* ── SECTION HEADINGS ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ── PRODUCT CARDS ── */
+        .product-card {
+            background-color: #ffffff;
+            border: none;
+            transition: transform 0.35s cubic-bezier(.25, .8, .25, 1), box-shadow 0.35s cubic-bezier(.25, .8, .25, 1);
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+        }
+
+        .img-container {
+            background-color: #fff;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        /* ── BESTSELLERS GRID ── */
+        .hover-card {
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .hover-card img {
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .hover-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(85%);
+        }
+
+        /* ── CATEGORY CARDS ── */
+        .category-card {
+            overflow: hidden;
+        }
+
+        .category-card img {
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .category-overlay {
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.25));
+        }
+
+        .category-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            transition: letter-spacing 0.4s ease, transform 0.4s ease;
+        }
+
+        .category-card:hover .category-label {
+            letter-spacing: 6px;
+            transform: translateY(-4px);
+        }
+
+        /* ── COLLECTOR HEADING ── */
+        .collector-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            animation: fadeUp 0.9s ease 0.1s both;
+        }
+
+        /* ── TRUST BADGES ── */
+        .trust-section {
+            background-color: #efefef;
+        }
+
+        .trust-label {
+            font-size: 1rem;
+        }
+
+        .trust-section .col {
+            transition: transform 0.3s ease;
+        }
+
+        .trust-section .col:hover {
+            transform: translateY(-6px);
+        }
+
+        .trust-section .fa-3x {
+            transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1), color 0.3s ease;
+        }
+
+        .trust-section .col:hover .fa-3x {
+            transform: scale(1.3) rotate(-5deg);
+            color: #c0392b !important;
+        }
+
+        .trust-section .col:nth-child(1) {
+            animation: fadeUp 0.6s ease 0.00s both;
+        }
+
+        .trust-section .col:nth-child(2) {
+            animation: fadeUp 0.6s ease 0.12s both;
+        }
+
+        .trust-section .col:nth-child(3) {
+            animation: fadeUp 0.6s ease 0.24s both;
+        }
+
+        .trust-section .col:nth-child(4) {
+            animation: fadeUp 0.6s ease 0.36s both;
+        }
+
+        /* ── VIDEO ── */
+        .brand-video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* ── SEARCH OFFCANVAS ── */
+        #searchOffcanvas {
+            height: 30vh;
+        }
+
+        /* ── NAVBAR LINKS ── */
+      
+
+        .navbar .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+
+        /* ── BUTTON ANIMATIONS ── */
+        .btn-outline-danger {
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-outline-danger:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-dark {
+            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-dark:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-outline-secondary {
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-outline-dark {
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-outline-dark:hover {
+            transform: scale(1.05);
+        }
+
+        /* ── CART BADGE PULSE ── */
+        #cartCount {
+            animation: badgePulse 2s ease infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            80%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            40% {
+                transform: translate(-50%, -50%) scale(1.4);
+            }
+        }
+
+        /* ── GENDER CIRCLE HOVER ── */
+        .gender-img-wrapper img {
+            transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.4s ease;
+        }
+
+        .gender-img-wrapper img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ── FOOTER LINKS ── */
+        footer a {
+            transition: color 0.2s ease, letter-spacing 0.2s ease;
+        }
+
+        footer a:hover {
+            color: #dc3545 !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── SOCIAL ICONS ── */
+        footer .fab {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), color 0.3s ease;
+        }
+
+        footer .fab:hover {
+            transform: scale(1.35) rotate(-8deg);
+            color: #dc3545 !important;
+        }
+
+        /* ── FADE UP ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title.text-danger {
+            animation: fadeUp 0.7s ease 0.05s both;
+        }
+
+        /* ── PRODUCT CARD STAGGER ── */
+        .carousel-item.active .col:nth-child(1) .product-card {
+            animation: fadeUp 0.55s ease 0.0s both;
+        }
+
+        .carousel-item.active .col:nth-child(2) .product-card {
+            animation: fadeUp 0.55s ease 0.1s both;
+        }
+
+        .carousel-item.active .col:nth-child(3) .product-card {
+            animation: fadeUp 0.55s ease 0.2s both;
+        }
+
+        .carousel-item.active .col:nth-child(4) .product-card {
+            animation: fadeUp 0.55s ease 0.3s both;
+        }
+
+        /* ── BESTSELLER STAGGER ── */
+        .bestseller-grid .col-12:nth-child(1) img {
+            animation: fadeUp 0.7s ease 0.0s both;
+        }
+
+        .bestseller-grid .col-12:nth-child(2) img {
+            animation: fadeUp 0.7s ease 0.15s both;
+        }
+
+        .bestseller-grid .col-12:nth-child(3) img {
+            animation: fadeUp 0.7s ease 0.30s both;
+        }
+
+        .bestseller-grid .col-12:nth-child(4) img {
+            animation: fadeUp 0.7s ease 0.45s both;
+        }
+
+        /* ── DROPDOWN SLIDE ── */
+        .dropdown-menu {
+            animation: dropDown 0.22s ease both;
+            transform-origin: top;
+        }
+
+        @keyframes dropDown {
+            from {
+                opacity: 0;
+                transform: scaleY(0.85) translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scaleY(1) translateY(0);
+            }
+        }
+
+        /* ── MODAL BOUNCE ── */
+        .modal.fade .modal-dialog {
+            transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s ease;
+            transform: scale(0.85) translateY(20px);
+            opacity: 0;
+        }
+
+        .modal.show .modal-dialog {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* ── FOOTER ENTRANCE ── */
+        .site-footer {
+            animation: fadeUp 0.8s ease 0.1s both;
+        }
+
+        /* ── OFFCANVAS WIDTH ── */
+        .offcanvas {
+            width: 420px !important;
+            border-left: none;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+            z-index: 1085 !important;
+        }
+
+        /* ── CART ITEM STYLES ── */
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 12px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            padding: 4px 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .qty-number {
+            padding: 4px 8px;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            cursor: pointer;
+            color: #dc3545;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.3);
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #198754;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #198754;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+       STICKY TOP BAR
+  ══════════════════════════════════════ -->
+    <div class="sticky-top top-bar shadow-sm p-0">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <!-- Search icon → opens offcanvas -->
+                <div class="col-3 col-sm-2 ">
+                    <i class="fa fa-search fs-5" role="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#searchOffcanvas" aria-controls="searchOffcanvas" style="cursor:pointer;"></i>
+                </div>
+
+                <!-- Logo (centered) -->
+                <div class="col-6 col-sm-8 text-center">
+                    <a href="First.html">
+                        <img src="d.png" alt="Dayal Opticals" class="navbar-brand-logo img-fluid" style="height:170px;">
+                    </a>
+                </div>
+
+                <!-- User + Cart -->
+                <div class="col-3 col-sm-2 text-end">
+                    <a href="index.html" style="color:black;">
+                        <i class="fa fa-user fs-5 me-3 d-none d-sm-inline" role="button"></i>
+                    </a>
+                    <span class="position-relative d-inline-block" role="button">
+                        <a href="six.html"><i class="fa fa-shopping-cart fs-5" style="color:black;"></i></a>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                            style="font-size:0.6rem;" id="cartCount">2</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nav Menu -->
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <div class="container">
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                    <ul class="navbar-nav text-center fw-bold gap-lg-3 py-2 py-lg-0">
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="Second.html">SHOP</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li class="dropdown-header">By Gender</li>
+                                <li><a class="dropdown-item" href="#">Women</a></li>
+                                <li><a class="dropdown-item" href="#">Men</a></li>
+                                <li><a class="dropdown-item" href="#">Unisex</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="second.html">BRAND</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li class="dropdown-header">Popular Brands</li>
+                                <li><a class="dropdown-item" href="#">Ray-Ban</a></li>
+                                <li><a class="dropdown-item" href="#">Versace</a></li>
+                                <li><a class="dropdown-item" href="#">Carrera</a></li>
+                                <li><a class="dropdown-item" href="#">Oakley</a></li>
+                                <li><a class="dropdown-item" href="#">Gucci</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link small px-2" href="#">
+                                SALE <sup><span class="badge bg-danger ms-1" style="font-size:0.55rem;">ENDS
+                                        SOON</span></sup>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link small px-2" href="Eight.html">COLLECTOR'S EDITION</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="third.html">SUNGLASSES</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li><a class="dropdown-item" href="#">Bestseller</a></li>
+                                <li><a class="dropdown-item" href="#">Women</a></li>
+                                <li><a class="dropdown-item" href="#">Men</a></li>
+                                <li><a class="dropdown-item" href="#">Unisex</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link small px-2" href="#">OPTICALS</a></li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="Ten.html">OUR STORY</a></li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="1.html">OUR BOUTIQUES</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- END STICKY TOP BAR -->
+
+    <!-- ══════════════════════════════════════
+       SEARCH OFFCANVAS (top-sliding)
+  ══════════════════════════════════════ -->
+    <div class="offcanvas offcanvas-top" tabindex="-1" id="searchOffcanvas" aria-labelledby="searchOffcanvasLabel"
+        style="height:30vh; width:100% !important;">
+        <div class="offcanvas-header container mt-2">
+            <h5 class="offcanvas-title fw-bold" id="searchOffcanvasLabel">SEARCH OUR STORE</h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body container">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control border-dark rounded-0 py-3"
+                    placeholder="What are you looking for?" aria-label="Search">
+                <button class="btn btn-dark px-4" type="button">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            <p class="small text-muted text-uppercase fw-bold">Popular: Sunglasses, Ray-Ban, Blue Light Glasses</p>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       HERO CAROUSEL
+  ══════════════════════════════════════ -->
+    <div class="container-fluid p-0">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active"><a href="Second.html"><img src="indian.jpg" class="d-block w-100"
+                            alt="Indian"></a></div>
+                <div class="carousel-item"><a href="Second.html"><img src="hip-hop.jpg" class="d-block w-100"
+                            alt="Hip Hop"></a></div>
+                <div class="carousel-item"><a href="Second.html"><img src="owndays.webp" class="d-block w-100"
+                            alt="Own Days"></a></div>
+                <div class="carousel-item"><a href="Second.html"><img src="Tilak-verma-jj.webp" class="d-block w-100"
+                            alt="Tilak Verma"></a></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       DO's FEATURED PICKS
+  ══════════════════════════════════════ -->
+    <section class="pt-4 pb-0">
+        <div class="container">
+            <h1 class="section-title text-danger fw-bold mb-1" style="font-size:clamp(1.8rem,5vw,3rem);">
+                DO's Featured Picks
+            </h1>
+            <div class="d-flex gap-2 mb-4">
+                <button class="btn btn-dark btn-sm fw-bold">Best Seller</button>
+                <button class="btn btn-outline-secondary btn-sm fw-bold">New Arrivals</button>
+            </div>
+        </div>
+
+        <!-- FEATURED CAROUSEL -->
+        <section class="py-5 bg-light">
+            <div class="container-fluid product-carousel-wrap">
+                <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-inner">
+
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="41.png" class="img-fluid"
+                                                alt="Ray Ban"></div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">RAY BAN</h6>
+                                            <h6 class="text-secondary small">ORB 2140F</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹11,511.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹13,700.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal1">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="44.png" class="img-fluid"
+                                                alt="Versace"></div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">VERSACE</h6>
+                                            <h6 class="text-secondary small">OVE 2287</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹26,919.20</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹28,700.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal2">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="45.png" class="img-fluid" alt="Gast">
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">GAST</h6>
+                                            <h6 class="text-secondary small">BERYL</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹12,665.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹14,700.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal3">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="40.png" class="img-fluid" alt="Gucci">
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">GUCCI</h6>
+                                            <h6 class="text-secondary small">1909S</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹32,296.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹34,700.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal4">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div><!-- /Slide 1 -->
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-item">
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="g.png" class="img-fluid" alt="Prada">
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">PRADA</h6>
+                                            <h6 class="text-secondary small">OPR B16S</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹38,490.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹39,690.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal5">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="h.png" class="img-fluid"
+                                                alt="Tom Ford"></div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">TOM FORD</h6>
+                                            <h6 class="text-secondary small">1301</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹32,400.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹33,000.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal6">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="i.png" class="img-fluid"
+                                                alt="Maui Jim"></div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">MAUI JIM</h6>
+                                            <h6 class="text-secondary small">ONE WAY</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹16,975.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹19,290.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal7">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="card product-card text-center h-100 shadow-sm border-0">
+                                        <div class="img-container p-3"><img src="u.png" class="img-fluid"
+                                                alt="Maui Jim Lipine"></div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="text-danger fw-bold mb-0">MAUI JIM</h6>
+                                            <h6 class="text-secondary small">LIPINE</h6>
+                                            <div class="mt-auto">
+                                                <p class="mb-0 small">From</p>
+                                                <h6 class="text-success fw-bold mb-0">₹12,927.00</h6>
+                                                <p class="mb-0"><del class="text-danger small">₹13,690.00</del></p>
+                                                <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                                <button class="btn btn-outline-danger btn-sm w-75 mt-3 fw-bold"
+                                                    data-bs-toggle="modal" data-bs-target="#modal8">Choose
+                                                    Option</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div><!-- /Slide 2 -->
+
+                    </div><!-- /carousel-inner -->
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel"
+                        data-bs-slide="prev" style="filter:invert(1);width:5%;">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel"
+                        data-bs-slide="next" style="filter:invert(1);width:5%;">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- END FEATURED CAROUSEL -->
+
+        <hr class="my-4">
+
+        <!-- ── MEN'S & WOMEN'S EYEWEAR ── -->
+        <section class="container py-4">
+            <div class="row text-center">
+                <div class="col-12 col-sm-6">
+                    <div class="gender-img-wrapper d-flex justify-content-center">
+                        <img src="holi 2.jpg" class="img-fluid rounded-circle border border-dark border-2 shadow"
+                            alt="Men's Eyewear" style="height: 400px; width: 400px;">
+                    </div>
+                    <div class="mt-3">
+                        <h2 class="section-title text-dark fst-italic">Men's Eyewear</h2>
+                        <p class="text-muted">Frames as unique as you are</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <div class="gender-img-wrapper d-flex justify-content-center">
+                        <img src="holi3.jpg" class="img-fluid rounded-circle border border-dark border-2 shadow"
+                            alt="Women's Eyewear" style="height: 400px; width: 400px;">
+                    </div>
+                    <div class="mt-3">
+                        <h2 class="section-title text-dark fst-italic">Women's Eyewear</h2>
+                        <p class="text-muted">Frames as unique as you are</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── BESTSELLERS ── -->
+        <section class="py-5">
+            <div class="container text-center mb-4">
+                <h2 class="section-title fw-bold fst-italic" style="font-size:clamp(1.6rem,4vw,2.5rem);">
+                    This Season's Bestsellers
+                </h2>
+                <p class="text-muted">Step into the Spotlight with Style</p>
+            </div>
+            <div class="container-fluid bestseller-grid">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="hover-card">
+                            <img src="optical1.jpg" alt="Bestseller 1" class="img-fluid w-100"
+                                style="height:500px;object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="hover-card">
+                            <img src="optical2.jpg" alt="Bestseller 2" class="img-fluid w-100"
+                                style="height:500px;object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="hover-card">
+                            <img src="optical3.jpg" alt="Bestseller 3" class="img-fluid w-100"
+                                style="height:500px;object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="hover-card">
+                            <img src="optical4.jpg" alt="Bestseller 4" class="img-fluid w-100"
+                                style="height:500px;object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CATEGORY CARDS ── -->
+        <section class="container-fluid px-3 px-md-4 my-4">
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <div class="category-card position-relative overflow-hidden rounded shadow">
+                        <img src="optical5.jpg" class="img-fluid w-100" alt="Shop Sunglasses">
+                        <div
+                            class="category-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-center pb-4">
+                            <h2 class="category-label fw-bold text-uppercase text-dark m-0">Sunglasses</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="category-card position-relative overflow-hidden rounded shadow">
+                        <img src="optical6.jpg" class="img-fluid w-100" alt="Shop Frames">
+                        <div
+                            class="category-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-center pb-4">
+                            <h2 class="category-label fw-bold text-uppercase text-dark m-0">Frames</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── COLLECTOR'S EDITION HEADING ── -->
+        <section class="py-5 px-3 text-center">
+            <h2 class="collector-heading fw-bold text-dark">Collector's Edition</h2>
+            <p class="text-muted mt-2">Handpicked pieces from the world's finest eyewear brands.</p>
+        </section>
+
+        <!-- ── COLLECTOR'S EDITION CAROUSEL ── -->
+        <div class="container-fluid product-carousel-wrap pb-5">
+            <div id="collectorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="op1.png" class="img-fluid" alt="Ray Ban">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">RAY BAN</h6>
+                                        <h6 class="text-danger small">ORB 2140F</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹11,511.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹12,790.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 4 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal1">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="op18.png" class="img-fluid" alt="Versace">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">VERSACE</h6>
+                                        <h6 class="text-danger small">OVE 2287</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹26,919.20</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹30,590.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 3 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal2">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="op17.png" class="img-fluid" alt="Gast">
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">GAST</h6>
+                                        <h6 class="text-danger small">BERYL</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹12,665.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹14,900.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 3 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal3">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="optical11.png" class="img-fluid"
+                                            alt="Gucci"></div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">GUCCI</h6>
+                                        <h6 class="text-danger small">1909S</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹32,296.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹36,700.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal4">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="optical7.png" class="img-fluid"
+                                            alt="Prada"></div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">PRADA</h6>
+                                        <h6 class="text-danger small">OPR B16S</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹38,490.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹36,000</del></p>
+                                            <p class="text-danger small mb-2">Available in 6 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal5">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="optical8.png" class="img-fluid"
+                                            alt="Tom Ford"></div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">TOM FORD</h6>
+                                        <h6 class="text-danger small">1301</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹32,400.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹36,000.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal6">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="optical9.png" class="img-fluid"
+                                            alt="Maui Jim"></div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">MAUI JIM</h6>
+                                        <h6 class="text-danger small">ONE WAY</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹16,975.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹19,290.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal7">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card product-card text-center h-100 shadow-sm">
+                                    <div class="img-container p-3"><img src="optical10.png" class="img-fluid"
+                                            alt="Maui Jim Lipine"></div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="text-danger fw-bold mb-0">MAUI JIM</h6>
+                                        <h6 class="text-danger small">LIPINE</h6>
+                                        <div class="mt-auto">
+                                            <p class="mb-0 small">From</p>
+                                            <h6 class="text-success mb-0">₹12,927.00</h6>
+                                            <p class="mb-0"><del class="text-danger small">₹14,690.00</del></p>
+                                            <p class="text-danger small mb-2">Available in 2 Colors</p>
+                                            <button class="btn btn-outline-danger btn-sm w-75 fw-bold"
+                                                data-bs-toggle="modal" data-bs-target="#cModal8">Choose Option</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#collectorCarousel"
+                    data-bs-slide="prev" style="filter:invert(1);width:5%;">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#collectorCarousel"
+                    data-bs-slide="next" style="filter:invert(1);width:5%;">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- ── TRUST BADGES ── -->
+        <section class="trust-section py-5">
+            <div class="container">
+                <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+                    <div class="col">
+                        <i class="fa-solid fa-truck fa-3x mb-3 text-dark"></i>
+                        <h6 class="fw-bold trust-label">Shipping</h6>
+                        <p class="text-muted small mb-0">Free shipping across India</p>
+                    </div>
+                    <div class="col">
+                        <i class="fa-solid fa-heart fa-3x mb-3 text-dark"></i>
+                        <h6 class="fw-bold trust-label">Authenticity</h6>
+                        <p class="text-muted small mb-0">100% authentic products</p>
+                    </div>
+                    <div class="col">
+                        <i class="fa-solid fa-square-check fa-3x mb-3 text-dark"></i>
+                        <h6 class="fw-bold trust-label">Dedicated Service</h6>
+                        <p class="text-muted small mb-0">Free in-house repairs & adjustments</p>
+                    </div>
+                    <div class="col">
+                        <i class="fa-solid fa-rotate fa-3x mb-3 text-dark"></i>
+                        <h6 class="fw-bold trust-label">Easy Exchange</h6>
+                        <p class="text-muted small mb-0">Free exchange within 7 days of delivery</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── VIDEO ── -->
+        <div class="container-fluid p-0">
+            <video class="brand-video" autoplay muted loop playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </section>
+    <!-- END DO's FEATURED PICKS SECTION -->
+
+
+    <!-- ══════════════════════════════════════
+       CART OFFCANVAS (single, shared)
+  ══════════════════════════════════════ -->
+     <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+            id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Your Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column">
+                <div class="container py-4">
+                    <!-- ITEM 1 -->
+                    <div class="cart-item">
+                        <div class="row align-items-top">
+                            <div class="col-md-2 col-4">
+                                <img src="41.png" class="product-img" style="height: 80px;">
+                            </div>
+                            <div class="col-md-7 col-8">
+                                <p class="text-muted fw-bold mb-1">RAY BAN</p>
+                                <h6 class="fw-bold">WAYFARER ORB 2140F</h6>
+                                <div class="mt-2 d-flex align-items-center">
+                                    <div class="qty-box">
+                                        <button class="qty-btn">−</button>
+                                        <span class="qty-number">1</span>
+                                        <button class="qty-btn">+</button>
+                                    </div>
+                                    <i class="bi bi-trash delete-btn"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                                <div class="price">₹24,191.20</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 2 -->
+                    <div class="cart-item">
+                        <div class="row align-items-top">
+                            <div class="col-md-2 col-4">
+                                <img src="44.png" class="product-img" style="height: 80px;">
+                            </div>
+                            <div class="col-md-7 col-8">
+                                <p class="text-muted fw-bold mb-1">VERSACE</p>
+                                <h6 class="fw-bold">OVE 2287 LUXURY</h6>
+                                <div class="mt-2 d-flex align-items-center">
+                                    <div class="qty-box">
+                                        <button class="qty-btn">−</button>
+                                        <span class="qty-number">1</span>
+                                        <button class="qty-btn">+</button>
+                                    </div>
+                                    <i class="bi bi-trash delete-btn"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                                <div class="price">₹6,600.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-top pt-3 mt-2">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-semibold">Total:</span>
+                        <span class="cart-total" id="cartTotal">₹30,791.20</span>
+                    </div>
+                    <a href="seven.html"><button class="btn btn-dark w-100 fw-bold py-2">Proceed to Checkout</button></a>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- ══════════════════════════════════════
+       FEATURED PICKS MODALS (1–8)
+  ══════════════════════════════════════ -->
+
+    <!-- Modal 1: Ray Ban -->
+    <div class="modal fade" id="modal1" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="41.png" class="img-fluid" alt="Ray Ban">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">RAY BAN</p>
+                                    <h2 class="fw-bold">WAYFARER ORB 2140F</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹11,511.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Ray Ban','WAYFARER ORB 2140F',11511,'41.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Versace -->
+    <div class="modal fade" id="modal2" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="44.png" class="img-fluid" alt="Versace">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">VERSACE</p>
+                                    <h2 class="fw-bold">OVE 2287 LUXURY</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹26,919.20</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Versace','OVE 2287 LUXURY',26919.20,'44.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Gast -->
+    <div class="modal fade" id="modal3" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="45.png" class="img-fluid" alt="Gast"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">GAST</p>
+                                    <h2 class="fw-bold">BERYL STYLISH</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹12,665.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Gast','BERYL STYLISH',12665,'45.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Gucci -->
+    <div class="modal fade" id="modal4" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="40.png" class="img-fluid" alt="Gucci"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">GUCCI</p>
+                                    <h2 class="fw-bold">GUCCI 1909S GOLD</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹32,296.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Gucci','GUCCI 1909S GOLD',32296,'40.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Prada -->
+    <div class="modal fade" id="modal5" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="g.png" class="img-fluid" alt="Prada"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">PRADA</p>
+                                    <h2 class="fw-bold">OPR B16S MILANO</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹38,490.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Prada','OPR B16S MILANO',38490,'g.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Tom Ford -->
+    <div class="modal fade" id="modal6" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="h.png" class="img-fluid" alt="Tom Ford">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">TOM FORD</p>
+                                    <h2 class="fw-bold">TF 1301 CLASSIC</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹32,400.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Tom Ford','TF 1301 CLASSIC',32400,'h.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Maui Jim One Way -->
+    <div class="modal fade" id="modal7" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="i.png" class="img-fluid" alt="Maui Jim">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">MAUI JIM</p>
+                                    <h2 class="fw-bold">ONE WAY POLARIZED</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹16,975.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Maui Jim','ONE WAY POLARIZED',16975,'i.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Maui Jim Lipine -->
+    <div class="modal fade" id="modal8" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center"><img src="u.png" class="img-fluid"
+                                        alt="Maui Jim Lipine"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">MAUI JIM</p>
+                                    <h2 class="fw-bold">LIPINE COMFORT</h2>
+                                    <h3 class="text-success fw-bold mb-3">₹12,927.00</h3>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Maui Jim','LIPINE COMFORT',12927,'u.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy
+                                                Now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+       COLLECTOR MODALS (cModal 1–8)
+  ══════════════════════════════════════ -->
+
+    <!-- cModal 1: Ray Ban -->
+    <div class="modal fade" id="cModal1" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="op1.png" class="img-fluid rounded" alt="Ray Ban"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">RAY BAN</p>
+                                    <h2 class="fw-bold mb-3">RAY BAN ORB 2140F</h2>
+                                    <h3 class="fw-bold text-success">₹11,511.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Ray Ban','ORB 2140F',11511,'op1.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 2: Versace -->
+    <div class="modal fade" id="cModal2" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="op18.png" class="img-fluid rounded" alt="Versace"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">VERSACE</p>
+                                    <h2 class="fw-bold mb-3">VERSACE OVE 2287</h2>
+                                    <h3 class="fw-bold text-success">₹26,919.20</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Versace','OVE 2287',26919,'op18.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 3: Gast -->
+    <div class="modal fade" id="cModal3" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="op17.png" class="img-fluid rounded" alt="Gast"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">GAST</p>
+                                    <h2 class="fw-bold mb-3">GAST BERYL</h2>
+                                    <h3 class="fw-bold text-success">₹12,665.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Gast','BERYL',12665,'op17.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 4: Gucci -->
+    <div class="modal fade" id="cModal4" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="optical11.png" class="img-fluid rounded" alt="Gucci">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">GUCCI</p>
+                                    <h2 class="fw-bold mb-3">GUCCI 1909S</h2>
+                                    <h3 class="fw-bold text-success">₹32,296.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Gucci','1909S',32296,'optical11.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 5: Prada -->
+    <div class="modal fade" id="cModal5" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="optical7.png" class="img-fluid rounded" alt="Prada">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">PRADA</p>
+                                    <h2 class="fw-bold mb-3">PRADA OPR B16S</h2>
+                                    <h3 class="fw-bold text-success">₹38,490.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Prada','OPR B16S',38490,'optical7.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 6: Tom Ford -->
+    <div class="modal fade" id="cModal6" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="optical8.png" class="img-fluid rounded" alt="Tom Ford">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">TOM FORD</p>
+                                    <h2 class="fw-bold mb-3">TOM FORD 1301</h2>
+                                    <h3 class="fw-bold text-success">₹32,400.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Tom Ford','1301',32400,'optical8.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 7: Maui Jim One Way -->
+    <div class="modal fade" id="cModal7" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="optical9.png" class="img-fluid rounded" alt="Maui Jim">
+                                </div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">MAUI JIM</p>
+                                    <h2 class="fw-bold mb-3">MAUI JIM ONE WAY</h2>
+                                    <h3 class="fw-bold text-success">₹16,975.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">  
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Maui Jim','ONE WAY',16975,'optical9.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cModal 8: Maui Jim Lipine -->
+    <div class="modal fade" id="cModal8" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="modal-body p-0">
+                    <div class="container">
+                        <div class="bg-white p-4 rounded-4 shadow-lg position-relative">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                data-bs-dismiss="modal"></button>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5"><img src="optical10.png" class="img-fluid rounded"
+                                        alt="Maui Jim Lipine"></div>
+                                <div class="col-md-7 text-start">
+                                    <p class="text-muted fw-bold mb-1">MAUI JIM</p>
+                                    <h2 class="fw-bold mb-3">MAUI JIM LIPINE</h2>
+                                    <h3 class="fw-bold text-success">₹12,927.00</h3>
+                                    <div class="row mt-5 g-3">
+                                        <div class="col-sm-6">
+                                            <button class="btn btn-outline-dark w-100 py-3 fw-bold"
+                                                onclick="addToCart('Maui Jim','LIPINE',12927,'optical10.png')"
+                                                data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+                                                data-bs-dismiss="modal">Add to Cart</button>
+                                        </div>
+                                        <div class="col-sm-6"><button class="btn btn-dark w-100 py-3 fw-bold">Buy it
+                                                now</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+    <footer class="site-footer py-5" style="background-color:rgb(28,22,16); font-size:20px;">
+        <div class="container text-light">
+            <div class="row g-4">
+
+                <!-- About -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">About Dayal Opticals</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="Eight.html" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="1.html" class="text-light text-decoration-none">Store Locator</a></li>
+                        <li><a href="Ten.html" class="text-light text-decoration-none">Blogs</a></li>
+                        <li><a href="Eight.html" class="text-light text-decoration-none">Authenticity & Warranty</a></li>
+                        <li><a href="Second.html" class="text-light text-decoration-none">Work with us</a></li>
+                        <li><a href="1.html" class="text-light text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Policy -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Policy Pages</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-light text-decoration-none">Refund & Cancellation Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Shipping Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Exchange & Return Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Brands -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Brands</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-light text-decoration-none">Gucci</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Ray-Ban</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Oakley</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Prada</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Ray-Ban Meta</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Burberry</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">David Beckham</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Gast</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1">Delhi — +91 9310106605 / 011 24698588</li>
+                        <li class="mb-1">Mumbai — +91 9810000000 / 022 24698588</li>
+                        <li class="mb-1">Kolkata — +91 9830000000 / 033 24698588</li>
+                        <li class="mb-1">Bangalore — +91 9840000000 / 080 24698588</li>
+                        <li class="mb-1">Chennai — +91 9845000000 / 044 24698588</li>
+                        <li class="mb-1">Hyderabad — +91 9849000000 / 040 24698588</li>
+                        <li class="mb-1">Customer Care — +91 9354651521<br><span class="text-light">(Mon–Sat:
+                                10am–7pm)</span></li>
+                        <li class="mb-3">info@dayalopticalsindia.com</li>
+                    </ul>
+                    <div>
+                        <a href="#" class="text-light me-2" aria-label="Facebook"><i
+                                class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-2" aria-label="Instagram"><i
+                                class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light" aria-label="WhatsApp"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Newsletter -->
+            <div class="mt-4" style="max-width:400px;">
+                <label for="footer-email" class="form-label fw-bold" style="font-size:0.95rem;">
+                    Subscribe to stay updated about offers, stock updates and more
+                </label>
+                <div class="d-flex border p-1 border-light border-opacity-50">
+                    <input type="email" id="footer-email" placeholder="Email"
+                        class="form-control shadow-none bg-transparent border-0 rounded-0 text-light">
+                    <button type="button" class="btn px-3 py-0 border-0 fs-5 text-light">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex flex-wrap align-items-center gap-4 opacity-75" style="font-size:0.85rem;">
+                <div style="cursor:pointer;"><span>English <i class="bi bi-chevron-down"></i></span></div>
+                <div>&copy; 2026 Dayal Opticals, All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

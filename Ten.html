@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop – Dayal Opticals</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── BASE ── */
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #fafafa;
+      overflow-x: hidden;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.06); }
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+
+    /* ── NAVBAR ── */
+    .top-bar {
+      background-color: rgb(247, 244, 238);
+      animation: fadeInDown 0.55s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    /* Logo */
+    .navbar-brand-logo {
+      max-width: 150px;
+      animation: zoomIn 0.7s ease 0.2s both;
+    }
+    .navbar-brand-logo:hover {
+      animation: floatUpDown 1.5s ease-in-out infinite;
+    }
+
+    /* Cart badge */
+    .badge.bg-dark {
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    /* Dropdown on hover – CSS only */
+    .navbar .dropdown:hover .dropdown-menu {
+      display: block;
+      margin-top: 0;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    /* Animated underline on nav links */
+    .navbar .nav-link {
+      position: relative;
+    }
+    .navbar .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 2px;
+      width: 0; height: 2px;
+      background-color: #000;
+      transition: width 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .navbar .nav-link:hover::after { width: 100%; }
+
+    /* Search icon spin on hover */
+    .fa-search { transition: transform 0.3s ease, color 0.3s ease; }
+    .fa-search:hover { transform: rotate(20deg) scale(1.2); color: #dc3545; }
+
+    /* Cart icon float on hover */
+    .fa-shopping-cart { transition: transform 0.3s ease; }
+    .fa-shopping-cart:hover { animation: floatUpDown 0.6s ease; }
+
+    /* Social icon hover */
+    .fab { transition: transform 0.3s ease, color 0.3s ease; display: inline-block; }
+    .fab:hover { transform: scale(1.3) rotate(-8deg); color: #dc3545 !important; }
+
+    /* ── HERO BANNER ── */
+    .hero-banner {
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    .section-text {
+      animation: slideInLeft 0.6s ease 0.3s both;
+    }
+    .section-img-right {
+      animation: slideInRight 0.6s ease 0.3s both;
+    }
+    .section-img-left {
+      animation: slideInLeft 0.6s ease 0.3s both;
+    }
+    .section-text-right {
+      animation: slideInRight 0.6s ease 0.3s both;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-danger {
+      background: linear-gradient(90deg, #dc3545, #ff6b6b, #dc3545);
+      background-size: 200% auto;
+      border: none;
+      transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-danger:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220,53,69,0.35);
+    }
+
+    .btn-dark {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-dark:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .btn-outline-danger {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-outline-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220,53,69,0.25);
+    }
+
+    .btn-outline-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: all 0.25s ease;
+    }
+
+    /* ── OFFCANVAS ── */
+    .offcanvas {
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1) !important;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      animation: fadeInUp 0.6s ease 0.5s both;
+    }
+    .site-footer a {
+      transition: color 0.2s ease, letter-spacing 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+    .site-footer a:hover {
+      color: #dc3545 !important;
+      letter-spacing: 0.3px;
+      transform: translateX(3px);
+    }
+
+    /* ── PAGINATION ── */
+    .page-link { color: #c0392b; transition: all 0.2s ease; }
+    .page-item.active .page-link {
+      background-color: #c0392b;
+      border-color: #c0392b;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .page-item:not(.disabled):not(.active) .page-link:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 10px rgba(220,53,69,0.2);
+      color: #c0392b;
+    }
+
+    /* ── FORM CHECK ── */
+    .form-check-input {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-check-input:checked {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 3px rgba(220,53,69,0.15);
+    }
+
+    /* ── PRODUCT CARDS (keep for shop pages) ── */
+    .product-card {
+      background-color: #f7f4ee;
+      border: none;
+      border-radius: 10px;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.165,0.84,0.44,1), box-shadow 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+    }
+    .img-container {
+      background-color: #fff;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+    }
+    .img-container img {
+      max-height: 100%;
+      transition: transform 0.55s cubic-bezier(0.165,0.84,0.44,1);
+    }
+    .product-card:hover .img-container img {
+      transform: scale(1.12) rotate(-1.5deg);
+    }
+    .product-card:hover .text-success {
+      background: linear-gradient(90deg, #198754, #28c98d, #198754);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 1.8s linear infinite;
+    }
+
+    /* ── BREADCRUMB ── */
+    nav[aria-label="breadcrumb"] { animation: slideInLeft 0.5s ease 0.3s both; }
+    .custom-breadcrumb { font-size: 0.85rem; }
+    .custom-breadcrumb a { text-decoration: none; color: #555; }
+    .custom-breadcrumb a:hover { color: #dc3545; }
+
+    /* ── FILTER SECTION ── */
+    .filter-section-title {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: 700;
+    }
+    .filter-bar {
+      background: #fff;
+      border-radius: 8px;
+      animation: fadeInDown 0.5s ease 0.35s both;
+    }
+
+    /* ── MODAL ── */
+    .modal.fade .modal-dialog {
+      transform: scale(0.88) translateY(-20px);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+    }
+    .modal.show .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <div class="sticky-top top-bar shadow-sm">
+        <div class="container px-3 px-md-4 py-2">
+            <div class="row align-items-center">
+
+                <!-- Search Icon -->
+                <div class="col-3 col-sm-2">
+                    <i class="fa fa-search fs-5" role="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#searchOffcanvas" aria-controls="searchOffcanvas"></i>
+                </div>
+
+                <!-- Logo (centered) -->
+                <div class="col-6 col-sm-8 text-center">
+                    <a href="First.html">
+                        <img src="d.png" alt="Dayal Opticals" class="navbar-brand-logo img-fluid">
+                    </a>
+                    <span
+                        style="display:none; font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; letter-spacing:2px;">
+                        DAYAL OPTICALS
+                    </span>
+                </div>
+
+                <!-- User + Cart -->
+                <div class="col-3 col-sm-2 text-end top-icons">
+                    <a href="index.html"><i class="fa fa-user fs-5 me-3 d-none d-sm-inline" role="button" style="color:black;"></i></a>
+                    <span class="position-relative d-inline-block" role="button">
+                        <a href="six.html"><i class="fa fa-shopping-cart fs-5" style="color:black;"></i></a>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                            style="font-size:0.6rem;" id="cartCount">2</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Search Offcanvas -->
+        <div class="offcanvas offcanvas-top" tabindex="-1" id="searchOffcanvas" aria-labelledby="searchOffcanvasLabel"
+            style="height:30vh;">
+            <div class="offcanvas-header container mt-2">
+                <h5 class="offcanvas-title fw-bold" id="searchOffcanvasLabel">SEARCH OUR STORE</h5>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body container">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control border-dark rounded-0 py-3"
+                        placeholder="What are you looking for?" aria-label="Search">
+                    <button class="btn btn-dark px-4" type="button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+                <p class="small text-muted text-uppercase fw-bold">Popular: Sunglasses, Ray-Ban, Blue Light Glasses</p>
+            </div>
+        </div>
+
+        <!-- Nav Menu -->
+        <nav class="navbar navbar-expand-lg navbar-light top-bar py-2">
+            <div class="container-fluid px-3 px-md-4">
+                <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+                    <ul class="navbar-nav text-center fw-bold gap-lg-3 py-2 py-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="Second.html">SHOP</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li class="dropdown-header">By Gender</li>
+                                <li><a class="dropdown-item" href="#">Women</a></li>
+                                <li><a class="dropdown-item" href="#">Men</a></li>
+                                <li><a class="dropdown-item" href="#">Unisex</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="Second.html">BRAND</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li class="dropdown-header">Popular Brands</li>
+                                <li><a class="dropdown-item" href="#">Ray-Ban</a></li>
+                                <li><a class="dropdown-item" href="#">Versace</a></li>
+                                <li><a class="dropdown-item" href="#">Carrera</a></li>
+                                <li><a class="dropdown-item" href="#">Oakley</a></li>
+                                <li><a class="dropdown-item" href="#">Gucci</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link small px-2" href="#">
+                                SALE <sup><span class="badge bg-danger ms-1" style="font-size:0.55rem;">ENDS
+                                        SOON</span></sup>
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="Eight.html">COLLECTOR'S EDITION</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="third.html">SUNGLASSES</a>
+                            <ul class="dropdown-menu shadow p-3">
+                                <li><a class="dropdown-item" href="#">Bestseller</a></li>
+                                <li><a class="dropdown-item" href="#">Women</a></li>
+                                <li><a class="dropdown-item" href="#">Men</a></li>
+                                <li><a class="dropdown-item" href="#">Unisex</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="#">OPTICALS</a></li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="Ten.html">OUR STORY</a></li>
+                        <li class="nav-item"><a class="nav-link small px-2" href="1.html">OUR BOUTIQUES</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+<div class="container">
+  <h1 class="display-3 fw-bold mt-5 text-center" style="font-family:'Playfair Display',serif;">
+    Our Story
+  </h1>
+</div>
+  <!-- ================= HERO BANNER ================= -->
+  <div class="container-fluid mt-5 hero-banner">
+    <img src="Edition.png" alt="Edition" class="img-fluid w-100">
+  </div>
+
+  <!-- ================= HERITAGE ================= -->
+  <div class="container-fluid my-5">
+    <div class="row align-items-center">
+      <div class="col-12 col-lg-6 section-text">
+        <h1 class="display-5 fw-bold mt-4 text-center">Heritage</h1>
+        <p class="fw-bold mt-4 p-4 text-center fs-3">
+          Founded by the visionary Mr Dayal Das Kalra and scaled by his son,<br>
+          Mr Navneet Kalra, the legacy of Dayal Opticals is now helmed by the
+          third generation of the family.
+        </p>
+      </div>
+      <div class="col-12 col-lg-6 text-center section-img-right">
+        <img src="Edition2.png" alt="Heritage" class="img-fluid">
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IDENTITY ================= -->
+  <div class="container-fluid my-5">
+    <div class="row align-items-center">
+      <div class="col-12 col-lg-6 text-center section-img-left">
+        <img src="Edition3.png" alt="Identity" class="img-fluid">
+      </div>
+      <div class="col-12 col-lg-6 section-text-right">
+        <h1 class="display-5 fw-bold mt-4 text-center">Identity</h1>
+        <p class="fw-bold mt-4 p-4 text-center fs-3">
+          We're curators. The protagonist of the Indian luxury eyewear scene.
+          On the surface, our stores offer eyewear products and optometry services.
+          But the unique essence of Dayal Opticals comes from our endeavour to offer
+          a personalised boutique experience.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <div class="container-fluid my-5">
+    <div class="row align-items-center">
+      <div class="col-12 col-lg-6 section-text">
+        <h1 class="display-5 fw-bold mt-4 text-center">Work</h1>
+        <p class="fw-bold mt-4 p-4 text-center fs-3">
+          We host an extensive curation of eyewear, hand-picked specially for the Indian
+          audience, from brands at the forefront of luxury to independent houses with a
+          singular artistic vision.
+          Our optometry service is also supported by a highly-qualified and seasoned staff,
+          and we dispense visioncare solutions using only the world-leading technologies of
+          brands like Zeiss and Essilor.
+          Our assistance is tailored to meet each need of our client, because we want our
+          customers to experience luxury, not simply own it.
+        </p>
+      </div>
+      <div class="col-12 col-lg-6 text-center section-img-right">
+        <img src="Edition4.png" alt="Work" class="img-fluid" style="height:800px; width: 800px">
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRESENCE ================= -->
+  <div class="container-fluid my-5">
+    <div class="row align-items-center">
+      <div class="col-12 col-lg-6 text-center section-img-left">
+        <img src="Edition5.png" alt="Presence" class="img-fluid">
+      </div>
+      <div class="col-12 col-lg-6 section-text-right">
+        <h1 class="display-5 fw-bold mt-4 text-center">Presence</h1>
+        <p class="fw-bold mt-4 p-4 text-center fs-3">
+          With 14 stores nestled across prime locations in the Delhi region, we remain at the
+          heart of the city. As we expanded into Punjab, our presence grew to 17 stores,
+          including a flagship store in Chandigarh and India's very first Luxury Pop-Up Store
+          in Mohali.
+          This growth has now extended to the cosmopolitan heart of India with the opening of
+          our 18th store at the iconic Kala Ghoda, Mumbai. It brings Dayal Opticals' legacy
+          of craftsmanship and premium eyewear to a new circle of connoisseurs.
+          In 2021, we embraced the digital realm, bringing our collections closer to you.
+          Every store, both physical and online, stands as a testament to our commitment to
+          eyewear fashion.
+          This is our journey of uniting you with the finest in eyewear, all within one frame.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  
+     <footer class="site-footer py-5" style="background-color:rgb(28,22,16); font-size:20px;">
+        <div class="container text-light">
+            <div class="row g-4">
+
+                <!-- About -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">About Dayal Opticals</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="Eight.html" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="1.html" class="text-light text-decoration-none">Store Locator</a></li>
+                        <li><a href="Ten.html" class="text-light text-decoration-none">Blogs</a></li>
+                        <li><a href="Eight.html" class="text-light text-decoration-none">Authenticity & Warranty</a></li>
+                        <li><a href="Second.html" class="text-light text-decoration-none">Work with us</a></li>
+                        <li><a href="1.html" class="text-light text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Policy -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Policy Pages</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-light text-decoration-none">Refund & Cancellation Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Shipping Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Exchange & Return Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Brands -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Brands</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-light text-decoration-none">Gucci</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Ray-Ban</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Oakley</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Prada</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Ray-Ban Meta</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Burberry</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">David Beckham</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Gast</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1">Delhi — +91 9310106605 / 011 24698588</li>
+                        <li class="mb-1">Mumbai — +91 9810000000 / 022 24698588</li>
+                        <li class="mb-1">Kolkata — +91 9830000000 / 033 24698588</li>
+                        <li class="mb-1">Bangalore — +91 9840000000 / 080 24698588</li>
+                        <li class="mb-1">Chennai — +91 9845000000 / 044 24698588</li>
+                        <li class="mb-1">Hyderabad — +91 9849000000 / 040 24698588</li>
+                        <li class="mb-1">Customer Care — +91 9354651521<br><span class="text-light">(Mon–Sat:
+                                10am–7pm)</span></li>
+                        <li class="mb-3">info@dayalopticalsindia.com</li>
+                    </ul>
+                    <div>
+                        <a href="#" class="text-light me-2" aria-label="Facebook"><i
+                                class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-2" aria-label="Instagram"><i
+                                class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light" aria-label="WhatsApp"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Newsletter -->
+            <div class="mt-4" style="max-width:400px;">
+                <label for="footer-email" class="form-label fw-bold" style="font-size:0.95rem;">
+                    Subscribe to stay updated about offers, stock updates and more
+                </label>
+                <div class="d-flex border p-1 border-light border-opacity-50">
+                    <input type="email" id="footer-email" placeholder="Email"
+                        class="form-control shadow-none bg-transparent border-0 rounded-0 text-light">
+                    <button type="button" class="btn px-3 py-0 border-0 fs-5 text-light">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex flex-wrap align-items-center gap-4 opacity-75" style="font-size:0.85rem;">
+                <div style="cursor:pointer;"><span>English <i class="bi bi-chevron-down"></i></span></div>
+                <div>&copy; 2026 Dayal Opticals, All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
